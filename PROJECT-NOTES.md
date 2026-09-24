@@ -14,22 +14,30 @@ Full background: GHAR-PLUS-HANDOFF.md (keep it next to this file).
 - [x] 1. GitHub account (23 Sep 2026)
 - [x] 2. GitHub private repository `gharplus` (github.com/darshanbilala-cmyk/gharplus)
 - [x] 3. Supabase account (via GitHub) + org "Ghar+" + project `gharplus` in Mumbai (ap-south-1)
-- [x] 4. Vercel account (Hobby, via GitHub). Repo NOT imported yet
+- [x] 4. Vercel account (Hobby, via GitHub). Repo imported 24 Sep
 - [ ] 5. AWS account (already existed, has credits) + MFA on root user — MFA POSTPONED by choice, do before any real data goes in
 - [ ] 6. AWS budget alerts at $5 and $20 — POSTPONED
 - [ ] 7. AWS S3 bucket in Mumbai (ap-south-1) — POSTPONED (not needed until guard photos)
 - [x] 8. This file added to the repository
 
+## Demo mode (decided 24 Sep 2026)
+- "See a demo" button on the login screen -> /demo, no login needed, clearly labelled "Demo - sample data".
+- Uses ONLY fake data (Green Meadows CHS, flat B-1204 etc.), never reads or writes the real database.
+- Pick a role: Resident / Guard / Committee. Every feature we build gets a demo version too.
+- Demo resets on refresh.
+
 ## Phase 1 checklist
-- [ ] 1. Upload first code to GitHub (Next.js app: login screen + /status page)
-- [ ] 2. Import repo `gharplus` into Vercel -> first deploy
-- [ ] 3. Add Supabase keys to Vercel (NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) + redeploy
-- [ ] 4. /status shows Database: Connected
-- [ ] 5. Open on real phone + Add to Home screen
+- [x] 1. Upload first code to GitHub (Next.js app: login screen + /status page)
+- [x] 2. Import repo `gharplus` into Vercel -> first deploy. LIVE at https://gharplus.vercel.app
+- [x] 3. Add Supabase keys to Vercel (NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) + redeploy
+- [x] 4. /status shows Database: Connected (24 Sep 2026)
+- [x] 5. Open on real phone + Add to Home screen (24 Sep 2026)
+- [ ] 6. Demo mode v1: button on login + /demo with role picker + Resident home (sample data)
 
 ## How the code works (for future Claude)
 - Next.js 15 (App Router), plain JavaScript, plain CSS (app/globals.css holds design tokens). No Tailwind.
 - Brand name ONLY in lib/brand.js. Login text (en + hi) in lib/i18n.js.
+- Demo: app/demo (role picker), app/demo/resident (home with visitor approval sheet). Fake data in lib/demo-data.js. Shared UI in components/ (Icon, DemoBanner).
 - Code is uploaded through GitHub web "Upload files" (user has no local tools). Vercel builds on every commit.
 - Env var names listed in .env.example. Never commit real keys.
 
@@ -60,6 +68,13 @@ Full background: GHAR-PLUS-HANDOFF.md (keep it next to this file).
 - Vercel free "Hobby" plan is for non-commercial use only. Once societies pay, move to Vercel Pro (~$20/month) or another host.
 - Supabase free projects pause after ~1 week with no activity (one click to wake). Paid plan ~$25/month once live.
 - AWS needs a debit/credit card with international payments ON. Set budget alerts before creating anything.
+
+## Lessons
+- 24 Sep 2026: Vercel blocks Next.js versions with known security holes. package.json uses caret ranges (next ^15.5.7, react ^19.1.2) so builds pick up patched versions.
+
+- 24 Sep 2026: Vercel env vars: NEXT_PUBLIC_* must be type "Config" (not Secret). Currently set for Production only.
+  When redeploying, choose environment = Production. Supabase publishable key is public by design;
+  data safety depends on Row Level Security (RLS) rules - MUST be set in Phase 2 before any real data.
 
 ## Open problems
 - AWS root MFA not on yet (postponed 23 Sep). Must be done before launch / before storing resident photos.

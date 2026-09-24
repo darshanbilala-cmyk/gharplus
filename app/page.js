@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { BRAND } from "@/lib/brand";
 import { LANGUAGES, t } from "@/lib/i18n";
 
@@ -93,6 +94,11 @@ export default function LoginPage() {
         {status === "invalid" && <p className="note note-error" role="alert" style={{ margin: 0 }}>{text.invalid}</p>}
         {status === "soon" && <p className="note note-info" role="status" style={{ margin: 0 }}>{text.soon}</p>}
       </form>
+
+      <div className="stack">
+        <Link href="/demo" className="btn btn-outline">{text.demo}</Link>
+        <span className="fine">{text.demoHint}</span>
+      </div>
 
       <span className="spacer" />
       <p className="fine"><LockIcon /> {text.privacy}</p>
