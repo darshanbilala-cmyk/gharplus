@@ -1,0 +1,88 @@
+:root {
+  --bg: #F4F6FA;
+  --card: #FFFFFF;
+  --line: #E3E7EF;
+  --line-strong: #CDD3DF;
+  --text: #0B1220;
+  --muted: #5A6475;
+  --blue: #3446E8;
+  --blue-dark: #2433B8;
+  --blue-soft: #E8EBFF;
+  --ok: #0B7A55;
+  --ok-soft: #DDF6EC;
+  --warn: #9A4A06;
+  --warn-soft: #FEF1DC;
+  --danger: #C42B1C;
+  --danger-soft: #FDE8E6;
+  --radius-card: 20px;
+  --radius-btn: 14px;
+}
+
+* { box-sizing: border-box; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+html, body { margin: 0; min-height: 100%; background: var(--bg); }
+body {
+  font-family: var(--font-jakarta), var(--font-deva), system-ui, sans-serif;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font-family: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* Phone-width column; centred on laptops */
+.screen {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 18px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.brand { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; padding-top: 6px; }
+.brand-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; }
+
+.hero { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; }
+.hero h1 { margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; }
+.hero p { margin: 0; font-size: 16px; color: var(--muted); line-height: 1.45; }
+
+.field-label { font-size: 13px; font-weight: 700; color: var(--muted); }
+.stack { display: flex; flex-direction: column; gap: 8px; }
+.stack-lg { display: flex; flex-direction: column; gap: 12px; }
+
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { min-height: 42px; padding: 0 14px; border-radius: 21px; border: 1px solid var(--line-strong); background: #fff; color: var(--text); font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.chip[aria-pressed="true"] { background: var(--text); color: #fff; border-color: var(--text); font-weight: 800; }
+
+.phone-row { display: flex; gap: 8px; }
+.cc { height: 56px; padding: 0 14px; border-radius: var(--radius-btn); border: 1.5px solid var(--line-strong); background: #fff; display: flex; align-items: center; font-size: 17px; font-weight: 800; }
+.phone {
+  height: 56px; flex: 1; min-width: 0; border-radius: var(--radius-btn); border: 1.5px solid var(--line-strong);
+  background: #fff; padding: 0 14px; font-size: 19px; font-weight: 800; letter-spacing: 0.04em; color: var(--text);
+}
+.phone:focus { border: 2px solid var(--blue); outline: none; }
+.phone[aria-invalid="true"] { border: 2px solid var(--danger); }
+
+.btn {
+  min-height: 56px; padding: 0 18px; border-radius: var(--radius-btn); border: none; background: var(--blue); color: #fff;
+  font-size: 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn:hover { background: var(--blue-dark); }
+.btn:disabled { opacity: 0.6; cursor: default; }
+
+.note { font-size: 14px; line-height: 1.45; padding: 12px 14px; border-radius: 14px; }
+.note-info { background: var(--blue-soft); color: var(--blue-dark); }
+.note-error { background: var(--danger-soft); color: var(--danger); }
+.note-warn { background: var(--warn-soft); color: var(--warn); }
+
+.spacer { flex: 1; }
+.fine { font-size: 12.5px; color: var(--muted); text-align: center; line-height: 1.45; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 15px; }
+.pill { font-size: 12.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+.pill-ok { background: var(--ok-soft); color: var(--ok); }
+.pill-bad { background: var(--danger-soft); color: var(--danger); }
+.pill-wait { background: var(--warn-soft); color: var(--warn); }
