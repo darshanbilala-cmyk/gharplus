@@ -37,9 +37,23 @@ Full background: GHAR-PLUS-HANDOFF.md (keep it next to this file).
 ## How the code works (for future Claude)
 - Next.js 15 (App Router), plain JavaScript, plain CSS (app/globals.css holds design tokens). No Tailwind.
 - Brand name ONLY in lib/brand.js. Login text (en + hi) in lib/i18n.js.
+- Login: supabase-js in the browser (lib/supabase.js getSupabase()), Google OAuth, returns to /home. Session saved on the phone.
 - Demo: app/demo (role picker), app/demo/resident (home with visitor approval sheet). Fake data in lib/demo-data.js. Shared UI in components/ (Icon, DemoBanner).
 - Code is uploaded through GitHub web "Upload files" (user has no local tools). Vercel builds on every commit.
 - Env var names listed in .env.example. Never commit real keys.
+
+## Phase 2 checklist (Login & roles)
+- Decision 24 Sep 2026: start with Google sign-in (free). Mobile SMS OTP later, before launch (needs DLT ~Rs 6,000 + business docs).
+- [x] 1. Google Cloud project `gharplus` (old "My First Project" left untouched)
+- [x] 2. Google consent screen (External, Testing mode for now — publish to Production before others test)
+- [x] 3. Google OAuth client `gharplus-web` (origin gharplus.vercel.app, redirect = Supabase /auth/v1/callback). Secret in password manager only
+- [x] 4. Google provider ON in Supabase; Site URL https://gharplus.vercel.app; redirect https://gharplus.vercel.app/**
+- [ ] 5. Code: "Continue with Google" on login, stay signed in (code written 24 Sep; /home = signed-in screen with sign out). Google app in Testing mode: add test users in Google Auth Platform -> Audience
+- [ ] 6. Database tables + Row Level Security (societies, units, members, roles, join requests)
+- [ ] 7. Join society screen + proof upload (Supabase Storage, Mumbai, private)
+- [ ] 8. Committee approves join requests
+- [ ] 9. Role switcher ("Continue as")
+- [ ] 10. Test with 2-3 people on different phones
 
 ## Accounts (NEVER write passwords or secret keys here)
 | Service | Username / email | Notes |

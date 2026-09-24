@@ -1,15 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { BRAND } from "@/lib/brand";
 import { LANGUAGES, t } from "@/lib/i18n";
+import { getSupabase } from "@/lib/supabase";
+import Icon from "@/components/Icon";
 
-function HouseIcon() {
+function GoogleLogo() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M3 10.5 12 3l9 7.5" />
-      <path d="M5 9.5V21h14V9.5" />
+    <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+      <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
+      <path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
+      <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z" />
+      <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z" />
     </svg>
   );
 }
@@ -23,36 +28,41 @@ function LockIcon() {
   );
 }
 
-// Show "98450 22113" style while typing
-function formatPhone(digits) {
-  return digits.length > 5 ? `${digits.slice(0, 5)} ${digits.slice(5)}` : digits;
-}
-
 export default function LoginPage() {
+  const router = useRouter();
   const [lang, setLang] = useState("en");
-  const [digits, setDigits] = useState("");
-  const [status, setStatus] = useState("idle"); // idle | invalid | soon
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
   const text = t(lang);
 
-  function onPhoneChange(e) {
-    setDigits(e.target.value.replace(/\D/g, "").slice(0, 10));
-    setStatus("idle");
-  }
+  // Already signed in on this phone? Go straight to the app.
+  useEffect(() => {
+    const sb = getSupabase();
+    if (!sb) return;
+    sb.auth.getSession().then(({ data }) => {
+      if (data.session) router.replace("/home");
+    });
+    // Google sends people back with ?error=... if something went wrong
+    const params = new URLSearchParams(window.location.search + window.location.hash.replace("#", "&"));
+    if (params.get("error")) setError("failed");
+  }, [router]);
 
-  function onSend(e) {
-    e.preventDefault();
-    if (!/^[6-9]\d{9}$/.test(digits)) {
-      setStatus("invalid");
-      return;
-    }
-    // Real OTP login is added in Phase 2. Nothing is sent yet.
-    setStatus("soon");
+  async function signIn() {
+    const sb = getSupabase();
+    if (!sb) { setError("failed"); return; }
+    setBusy(true);
+    setError("");
+    const { error: err } = await sb.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: `${window.location.origin}/home` },
+    });
+    if (err) { setBusy(false); setError("failed"); }
   }
 
   return (
     <main className="screen" lang={lang}>
       <div className="brand">
-        <span className="brand-mark"><HouseIcon /></span>
+        <span className="brand-mark"><Icon name="home" size={18} stroke={2.6} /></span>
         {BRAND.name}
       </div>
 
@@ -73,27 +83,13 @@ export default function LoginPage() {
         {text.fallback && <p className="note note-warn" style={{ margin: 0 }}>{text.fallback}</p>}
       </div>
 
-      <form className="stack-lg" onSubmit={onSend} noValidate>
-        <label className="stack field-label" htmlFor="phone">
-          {text.mobile}
-        </label>
-        <div className="phone-row">
-          <span className="cc">+91</span>
-          <input
-            id="phone"
-            className="phone"
-            inputMode="numeric"
-            autoComplete="tel-national"
-            placeholder="98450 22113"
-            value={formatPhone(digits)}
-            onChange={onPhoneChange}
-            aria-invalid={status === "invalid"}
-          />
-        </div>
-        <button type="submit" className="btn">{text.send}</button>
-        {status === "invalid" && <p className="note note-error" role="alert" style={{ margin: 0 }}>{text.invalid}</p>}
-        {status === "soon" && <p className="note note-info" role="status" style={{ margin: 0 }}>{text.soon}</p>}
-      </form>
+      <div className="stack-lg">
+        <button type="button" className="btn btn-google" onClick={signIn} disabled={busy}>
+          <GoogleLogo /> {busy ? text.opening : text.google}
+        </button>
+        {error && <p className="note note-error" role="alert" style={{ margin: 0 }}>{text.loginError}</p>}
+        <span className="fine">{text.phoneSoon}</span>
+      </div>
 
       <div className="stack">
         <Link href="/demo" className="btn btn-outline">{text.demo}</Link>

@@ -180,3 +180,11 @@ div.tile { cursor: default; }
   .sheet { animation: rise 180ms ease-out; }
   @keyframes rise { from { transform: translateY(24px); opacity: 0.6; } to { transform: none; opacity: 1; } }
 }
+
+/* ---------- Login + signed-in ---------- */
+.btn-google { background: #fff; color: var(--text); border: 1.5px solid var(--line-strong); gap: 10px; }
+.btn-google:hover { background: var(--bg); }
+.profile-hello { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 24px 0 8px; text-align: center; }
+.profile-hello h1 { margin: 6px 0 0; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+.hello-photo { width: 84px; height: 84px; border-radius: 42px; object-fit: cover; background: var(--blue-soft); }
+.hello-initial { display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 800; color: var(--blue); }
