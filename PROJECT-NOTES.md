@@ -4,7 +4,7 @@ Claude reads this file at the start of every session. Update it at the end of ev
 Full background: GHAR-PLUS-HANDOFF.md (keep it next to this file).
 
 ## Current status
-- Phase: **0 — Setup (accounts)**
+- Phase: **1 — Foundation (first app live)**
 - Last session: 23 Sep 2026
 - Design canvas (all 64 screens, 4 pages: Pro v3, HQ & subscriptions, MVP, Super-app concept):
   https://claude.ai/artifact/C7dSbsyww1RfAcBC38TdjJ
@@ -19,6 +19,19 @@ Full background: GHAR-PLUS-HANDOFF.md (keep it next to this file).
 - [ ] 6. AWS budget alerts at $5 and $20 — POSTPONED
 - [ ] 7. AWS S3 bucket in Mumbai (ap-south-1) — POSTPONED (not needed until guard photos)
 - [x] 8. This file added to the repository
+
+## Phase 1 checklist
+- [ ] 1. Upload first code to GitHub (Next.js app: login screen + /status page)
+- [ ] 2. Import repo `gharplus` into Vercel -> first deploy
+- [ ] 3. Add Supabase keys to Vercel (NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) + redeploy
+- [ ] 4. /status shows Database: Connected
+- [ ] 5. Open on real phone + Add to Home screen
+
+## How the code works (for future Claude)
+- Next.js 15 (App Router), plain JavaScript, plain CSS (app/globals.css holds design tokens). No Tailwind.
+- Brand name ONLY in lib/brand.js. Login text (en + hi) in lib/i18n.js.
+- Code is uploaded through GitHub web "Upload files" (user has no local tools). Vercel builds on every commit.
+- Env var names listed in .env.example. Never commit real keys.
 
 ## Accounts (NEVER write passwords or secret keys here)
 | Service | Username / email | Notes |
@@ -35,6 +48,13 @@ Full background: GHAR-PLUS-HANDOFF.md (keep it next to this file).
 ## Decisions log
 - 23 Sep 2026: Continuing from handoff in a new Claude account. Build order = handoff section 8
   (login -> guard -> visitors -> dues -> complaints/notices -> committee web -> HQ).
+- 23 Sep 2026: "Ghar+" is a WORKING NAME. Final name must be decided (and checked on Play Store +
+  tmrsearch.ipindia.gov.in, Class 9 and 42) BEFORE buying a domain, creating the Play Store listing,
+  or publishing anywhere. Keep the brand name in one place in the code so it is easy to change.
+- 23 Sep 2026: FUTURE VISION: same app for societies, offices and other places (campus, school, etc.).
+  Build for housing societies first, but design the database around a general "place / organisation"
+  (type = society, office, ...) with units (flat / office / room) and roles, so new types can be added
+  without rebuilding. Final brand name should be broad, not only "home"/"society".
 
 ## Known costs / risks to remember
 - Vercel free "Hobby" plan is for non-commercial use only. Once societies pay, move to Vercel Pro (~$20/month) or another host.
@@ -47,4 +67,4 @@ Full background: GHAR-PLUS-HANDOFF.md (keep it next to this file).
 
 ## Next session starts with
 - Phase 0 done except AWS (MFA, budgets, S3) — do those together before the guard photo feature.
-- Next: Phase 1 — first code: empty Next.js app on GitHub, connected to Vercel and Supabase, live on a free vercel.app link.
+- Continue the Phase 1 checklist from the first unticked box.
